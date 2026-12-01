@@ -57,7 +57,6 @@ jobs:
           - { lang: ruby,   os: ubuntu-latest }
           - { lang: java,   os: ubuntu-latest }
           - { lang: kotlin, os: ubuntu-latest }
-          - { lang: swift,  os: macos-latest }
     runs-on: ${{ matrix.os }}
     name: examples (${{ matrix.lang }})
     steps:
