@@ -20,6 +20,10 @@ Gemini CLI and other agents that read `SKILL.md`.
 curl -fsSL https://raw.githubusercontent.com/centrifugal/skills/main/install.sh | sh
 ```
 
+The installer needs a POSIX shell: Linux, macOS, or WSL / Git Bash on Windows. On Windows without them, use
+the plugin or `npx skills add`, or copy `skills/centrifugo` by hand. The skill itself is platform-neutral; its
+probe script needs only Python 3.8+.
+
 Options, passed after `sh -s --`: `--skill <name>` (repeatable), `--global` (`~/.claude/skills`,
 `~/.agents/skills`), `--claude-only` or `--agents-only`, `--ref <tag>` to pin a version.
 

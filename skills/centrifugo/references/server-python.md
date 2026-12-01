@@ -11,13 +11,18 @@ pip install "cent>=6,<7"            # Python 3.11+; depends on httpx2 only
 pip install "cent[crypto]>=6,<7"    # adds RSA, ECDSA, Ed25519 token keys
 ```
 
-cent 6 needs Python 3.11+, and pip refuses it on older interpreters (macOS
-`/usr/bin/python3` is 3.9). Run `python3 --version` first. If it is older, find a
-newer interpreter: try `python3.14 --version`, then 3.13, 3.12 and 3.11. Homebrew's
-`/opt/homebrew/bin/python3` is usually recent. Create the venv with that interpreter
-(`python3.14 -m venv .venv`), or with `uv venv -p 3.12 .venv`. Do not fall back to
-cent 5: its API differs from everything here. Package and import name: `cent` (repo: pycent).
-It does not subscribe; to receive publications use `centrifuge-python`.
+cent 6 needs Python 3.11+, and pip refuses it on older interpreters. Run
+`python3 --version` first; older system Pythons are common (macOS `/usr/bin/python3`
+3.9, Debian 11 3.9, Ubuntu 22.04 3.10). If it is older, use a newer interpreter that is
+installed:
+- `python3.14` … `python3.11` (Linux packages, python.org, Homebrew, which also has
+  `/opt/homebrew/bin/python3`);
+- on Windows, `py -3.12`;
+- `uv venv -p 3.12 .venv` (uv downloads Python).
+
+Create the venv with it (`python3.12 -m venv .venv`; Windows: `py -3.12 -m venv .venv`).
+Do not fall back to cent 5: its API differs from everything here.
+Package and import name: `cent` (repo: pycent). It does not subscribe; to receive publications use `centrifuge-python`.
 
 ## Client
 

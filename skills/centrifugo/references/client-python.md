@@ -11,7 +11,7 @@ Errors · Tokens · Concurrency · Example · Look up the rest offline · Traps
 
 ```bash
 pip install centrifuge-python   # imports as `centrifuge`; Python >= 3.10
-# macOS /usr/bin/python3 is 3.9: create the venv with python3.14 / 3.13 / 3.12 / 3.11 or /opt/homebrew/bin/python3
+# older system Pythons (macOS 3.9, Debian 11 3.9): use python3.1x, `py -3.12` (Windows) or `uv venv -p 3.12`
 ```
 
 Depends on `websockets` (>=15,<18) and `protobuf`.
