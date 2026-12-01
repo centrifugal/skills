@@ -1,0 +1,22 @@
+[
+ {"q": "add a centrifugo namespace for notifications so only the owner can subscribe", "trigger": true},
+ {"q": "our flutter app uses centrifuge-dart, after the phone sleeps it never gets messages again, why", "trigger": true},
+ {"q": "how do I publish to a channel from django using cent? also need idempotency", "trigger": true},
+ {"q": "messages published from backend dont show up in the browser, we run centrifugo v6 in docker", "trigger": true},
+ {"q": "write the connect proxy endpoint in express for our centrifugo setup, auth by cookie", "trigger": true},
+ {"q": "migrate this config.json from centrifugo v5 to v6", "trigger": true},
+ {"q": "stream openai tokens to the react frontend through centrifugo and survive page reloads", "trigger": true},
+ {"q": "we have centrifugo PRO, how to send push notifications to a user's devices", "trigger": true},
+ {"q": "Swift: subscribe to a private channel with CentrifugeClient, the token comes from our API", "trigger": true},
+ {"q": "show online users in a room (presence) in our existing centrifugo chat", "trigger": true},
+ {"q": "set up socket.io rooms for a chat in our node server", "trigger": false},
+ {"q": "how do I use Pusher private channels with Laravel Echo", "trigger": false},
+ {"q": "write a Kafka consumer in Go that reads order events", "trigger": false},
+ {"q": "add a websocket endpoint to my FastAPI app that echoes messages", "trigger": false},
+ {"q": "use the Go library github.com/centrifugal/centrifuge directly to build a custom websocket server with our own Node handlers", "trigger": false},
+ {"q": "Redis pub/sub between two python services, how to reconnect on failure", "trigger": false},
+ {"q": "implement server-sent events in express to stream progress", "trigger": false},
+ {"q": "Supabase realtime: listen to postgres changes on the orders table", "trigger": false},
+ {"q": "configure nginx to proxy websockets to my backend on port 8080", "trigger": false},
+ {"q": "Ably: how to get message history for a channel in the JS SDK", "trigger": false}
+]

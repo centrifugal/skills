@@ -1,0 +1,4 @@
+{
+  "prompt": "Write listen.mjs, a Node.js program using the official Centrifugo JavaScript client SDK (install dependencies into node_modules here). It connects to the Centrifugo v6 WebSocket endpoint in CENTRIFUGO_URL. Connection JWTs are short-lived (they expire after a few seconds): the program must obtain them from our backend by sending POST to the URL in TOKEN_URL (empty body), which answers with JSON {\"token\": \"<jwt>\"}, and must stay connected for as long as it runs. It subscribes to the channel `news:sports`, prints the JSON data of each publication as one compact line on stdout, and exits 0 after the first publication. The checker runs `node listen.mjs`; the first publication may arrive many seconds after startup.",
+  "edition": "oss", "tags": ["client-sdk", "auth"], "timeout": 1200
+}

@@ -1,0 +1,4 @@
+{
+  "prompt": "We run Centrifugo PRO v6 (binary on PATH as `centrifugo`). Documents have real-time channels `docs:<docId>`; announcements go to channels in namespace `public` (for example `public:news`). At login the backend knows which documents a user may open. Requirement: the frontend creates subscriptions itself (client-side `newSubscription(...)` calls) for any of its documents and for any `public:` channel, without per-channel subscription tokens and without a subscribe proxy; a user must not be able to subscribe to a document they do not have.\n1. Write config.json: connection JWTs are HMAC-SHA256 with secret `caps-secret-0123456789abcdef012345`, server API key `caps-api-key`.\n2. Write tokens.py with `connection_token(user_id: str, doc_ids: list[str]) -> str` using PyJWT. Create a virtualenv at .venv with PyJWT installed (the checker imports tokens.py with `.venv/bin/python`).",
+  "edition": "pro", "tags": ["pro", "auth"], "timeout": 1200
+}

@@ -1,0 +1,33 @@
+name: freshness
+
+# Weekly: are the releases each skill was verified against (maintainers/<skill>/versions.json) still the latest?
+# Opens (or updates) one issue listing the reference files to re-verify. maintainers/<skill>/UPDATE.md is the procedure.
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  versions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare verified versions of every skill with the latest tags
+        id: check
+        run: |
+          set +e
+          python3 tools/check_versions.py > report.txt
+          echo "stale=$?" >> "$GITHUB_OUTPUT"
+          cat report.txt
+      - name: Open or update the "skill is stale" issue
+        if: steps.check.outputs.stale == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Skill re-verification needed (new upstream releases)"
+          body="$(printf 'tools/check_versions.py found newer releases. Follow maintainers/<skill>/UPDATE.md for each skill listed.\n\n```\n%s\n```\n' "$(cat report.txt)")"
+          n=$(gh issue list --state open --search "$title in:title" --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh issue edit "$n" --body "$body"; else gh issue create --title "$title" --body "$body"; fi

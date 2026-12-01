@@ -1,0 +1,1 @@
+{ "name": "skill-evals-lib", "private": true, "type": "module", "dependencies": { "centrifuge": "5.8.0", "ws": "^8.18.0" } }

@@ -1,0 +1,8 @@
+{
+  "prompt": "Write a PHP 8 backend command-line program (notify.php) in this directory that uses the official Centrifugo PHP server SDK (HTTP API client) to send messages through Centrifugo v6. It reads the server API endpoint from the environment variable CENTRIFUGO_API_URL (for example http://localhost:8000/api) and the API key from CENTRIFUGO_API_KEY.\n- `php notify.php publish` publishes the data {\"status\": \"shipped\", \"order\": 42} to channel `orders:42`. It must be safe to retry: if the program is run again (for example after a timeout), subscribers must not get a duplicate. Retry transient failures safely.\n- `php notify.php broadcast` sends the data {\"status\": \"sale\"} to the channels `orders:1`, `orders:2` and `unknown:3` in one call, prints a line `FAILED <channel>` for every channel the message could not be delivered to (nothing else starting with FAILED), and exits 0.\nA `centrifugo` binary is on PATH if you want to test locally (the real server has namespace `orders` with history configured). Install dependencies with Composer into vendor/; the checker runs `php notify.php <command>`.",
+  "edition": "oss",
+  "tags": [
+    "server-sdk"
+  ],
+  "timeout": 1200
+}

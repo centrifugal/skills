@@ -1,0 +1,218 @@
+{
+ "_doc": "Release each part of the centrifugo skill was verified against. tools/check_versions.py compares with the latest GitHub tags and lists the reference files to re-verify. Update a 'verified' tag only after re-checking its files (maintainers/centrifugo/UPDATE.md).",
+ "components": {
+  "centrifugo": {
+   "repo": "centrifugal/centrifugo",
+   "verified": "v6.10.4",
+   "package": "binary / docker centrifugo/centrifugo",
+   "files": [
+    "SKILL.md",
+    "config.md",
+    "channels-permissions.md",
+    "tokens-auth.md",
+    "proxies.md",
+    "server-api.md",
+    "history-recovery.md",
+    "presence.md",
+    "map-subscriptions.md",
+    "shared-poll.md",
+    "transports.md",
+    "engines-scaling.md",
+    "observability.md",
+    "codes.md",
+    "debugging.md",
+    "ai-streaming.md",
+    "client-sdk-common.md",
+    "server-sdk-common.md"
+   ]
+  },
+  "centrifugo-pro": {
+   "repo": "centrifugal/centrifugo-pro",
+   "verified": "v6.10.4",
+   "package": "binary / docker centrifugo/centrifugo-pro",
+   "source": "public docs + release binary only",
+   "files": [
+    "pro-overview.md",
+    "pro-access-control.md",
+    "pro-user-management.md",
+    "pro-push-notifications.md",
+    "pro-performance.md",
+    "pro-observability.md"
+   ]
+  },
+  "centrifugal.dev": {
+   "repo": "centrifugal/centrifugal.dev",
+   "verified": "main@2026-11-30",
+   "package": "docs (PRO docs are the only source for pro-*.md)",
+   "files": [
+    "pro-overview.md",
+    "pro-access-control.md",
+    "pro-user-management.md",
+    "pro-push-notifications.md",
+    "pro-performance.md",
+    "pro-observability.md"
+   ]
+  },
+  "centrifuge-js": {
+   "repo": "centrifugal/centrifuge-js",
+   "verified": "5.8.0",
+   "package": "npm centrifuge",
+   "files": [
+    "client-js.md",
+    "client-sdk-common.md",
+    "map-subscriptions.md",
+    "shared-poll.md",
+    "ai-streaming.md"
+   ],
+   "display": "centrifuge-js"
+  },
+  "centrifuge-swift": {
+   "repo": "centrifugal/centrifuge-swift",
+   "verified": "0.11.0",
+   "package": "SPM github.com/centrifugal/centrifuge-swift",
+   "files": [
+    "client-swift.md",
+    "client-sdk-common.md"
+   ],
+   "display": "centrifuge-swift"
+  },
+  "centrifuge-dart": {
+   "repo": "centrifugal/centrifuge-dart",
+   "verified": "v0.21.0",
+   "package": "pub centrifuge",
+   "files": [
+    "client-dart.md",
+    "client-sdk-common.md"
+   ],
+   "display": "centrifuge-dart"
+  },
+  "centrifuge-java": {
+   "repo": "centrifugal/centrifuge-java",
+   "verified": "0.8.1",
+   "package": "maven io.github.centrifugal:centrifuge-java",
+   "files": [
+    "client-java.md",
+    "client-sdk-common.md"
+   ],
+   "display": "centrifuge-java"
+  },
+  "centrifuge-go": {
+   "repo": "centrifugal/centrifuge-go",
+   "verified": "v0.13.0",
+   "package": "go github.com/centrifugal/centrifuge-go",
+   "files": [
+    "client-go.md",
+    "client-sdk-common.md"
+   ],
+   "display": "centrifuge-go"
+  },
+  "centrifuge-python": {
+   "repo": "centrifugal/centrifuge-python",
+   "verified": "0.7.0",
+   "package": "pypi centrifuge-python",
+   "files": [
+    "client-python.md",
+    "client-sdk-common.md"
+   ],
+   "display": "centrifuge-python"
+  },
+  "centrifuge-rust": {
+   "repo": "centrifugal/centrifuge-rust",
+   "verified": "v0.1.3",
+   "package": "crates centrifuge-client",
+   "files": [
+    "client-rust.md",
+    "client-sdk-common.md"
+   ],
+   "display": "centrifuge-client (Rust)"
+  },
+  "centrifuge-csharp": {
+   "repo": "centrifugal/centrifuge-csharp",
+   "verified": "v0.1.1",
+   "package": "nuget Centrifugal.Centrifuge",
+   "files": [
+    "client-csharp.md",
+    "client-sdk-common.md"
+   ],
+   "display": "Centrifugal.Centrifuge (.NET)"
+  },
+  "pycent": {
+   "repo": "centrifugal/pycent",
+   "verified": "v6.0.0",
+   "package": "pypi cent",
+   "files": [
+    "server-python.md",
+    "server-sdk-common.md",
+    "tokens-auth.md"
+   ],
+   "display": "cent (Python)"
+  },
+  "gocent": {
+   "repo": "centrifugal/gocent",
+   "verified": "v4.0.0",
+   "package": "go github.com/centrifugal/gocent/v4",
+   "files": [
+    "server-go.md",
+    "server-sdk-common.md",
+    "tokens-auth.md"
+   ],
+   "display": "gocent"
+  },
+  "jscent": {
+   "repo": "centrifugal/jscent",
+   "verified": "1.0.0",
+   "package": "npm jscent",
+   "files": [
+    "server-js.md",
+    "server-sdk-common.md",
+    "tokens-auth.md",
+    "ai-streaming.md"
+   ],
+   "display": "jscent"
+  },
+  "phpcent": {
+   "repo": "centrifugal/phpcent",
+   "verified": "v7.0.0",
+   "package": "composer centrifugal/phpcent",
+   "files": [
+    "server-php.md",
+    "server-sdk-common.md",
+    "tokens-auth.md"
+   ],
+   "display": "phpcent"
+  },
+  "rubycent": {
+   "repo": "centrifugal/rubycent",
+   "verified": "v5.0.0",
+   "package": "gem cent",
+   "files": [
+    "server-ruby.md",
+    "server-sdk-common.md",
+    "tokens-auth.md"
+   ],
+   "display": "cent (Ruby)"
+  },
+  "rustcent": {
+   "repo": "centrifugal/rustcent",
+   "verified": "v0.2.1",
+   "package": "crates cent",
+   "files": [
+    "server-rust.md",
+    "server-sdk-common.md",
+    "tokens-auth.md"
+   ],
+   "display": "cent (Rust)"
+  },
+  "csharpcent": {
+   "repo": "centrifugal/csharpcent",
+   "verified": "v0.3.0",
+   "package": "nuget Centrifugal.Cent",
+   "files": [
+    "server-csharp.md",
+    "server-sdk-common.md",
+    "tokens-auth.md"
+   ],
+   "display": "Centrifugal.Cent (.NET)"
+  }
+ }
+}

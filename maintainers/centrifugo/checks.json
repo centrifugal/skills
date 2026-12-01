@@ -1,0 +1,14 @@
+{
+ "_doc": "Checks for skills/centrifugo. lint: generic rules plus the edition rule (files named edition_prefix* must say edition_marker in their first lines) and the internals words (warnings). The other keys name the skill-specific tools in tools/centrifugo/ that CI runs. Extra internals words kept out of the public repo can be listed in maintainers/centrifugo/checks.local.json ({\"lint\": {\"internals_words\": [...]}}, gitignored); lint merges them.",
+ "lint": {
+  "edition_prefix": "pro-",
+  "edition_marker": "PRO only",
+  "internals_words": [
+   "internal/pro/"
+  ]
+ },
+ "examples": true,
+ "config_refs": true,
+ "coverage": true,
+ "probe": true
+}

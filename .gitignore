@@ -1,0 +1,15 @@
+# Binaries fetched or built for the checks and evals (tools/centrifugo/fetch_binaries.sh, evals/README.md)
+tools/.bin/
+evals/*/bin/
+# Checker helper dependencies (npm install in evals/<skill>/lib)
+evals/*/lib/node_modules/
+# Scratch
+__pycache__/
+*.pyc
+.mypy_cache/
+.DS_Store
+check-examples-*/
+# Raw eval results: transcripts' final texts and local paths; summarized in evals/<skill>/RESULTS.md
+evals/*/results/*.jsonl
+evals/*/trigger/results-*.json
+maintainers/*/checks.local.json

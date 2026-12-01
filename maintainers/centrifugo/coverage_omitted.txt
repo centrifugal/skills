@@ -1,0 +1,20 @@
+# Options deliberately not in the skill: name  # reason. Reviewed when a release adds options.
+history_meta_ttl_initial        # tuning; defaults are right for typical apps
+subscribe_stream_proxy_name     # experimental gRPC-only subscribe streams; named-proxy variant
+cache_empty_proxy_name          # named-proxy variant of cache_empty_proxy_enabled (covered)
+client.channel_position_check_delay    # positioning tuning
+client.channel_position_max_time_lag   # positioning tuning
+client.connect_include_server_time     # niche
+client.insecure_skip_token_signature_verify  # dangerous; development-only
+client.presence_update_interval        # tuning
+enable_unreleased_features      # unreleased features are out of scope
+pid_file                        # process management, not app building
+channelPatternTree              # internal field shown by PRO configdoc (bug), not an option
+dynTagsManager                  # internal field shown by PRO configdoc (bug), not an option
+namespaceOptions                # internal field shown by PRO configdoc (bug), not an option
+patternNamespaceOptions         # internal field shown by PRO configdoc (bug), not an option
+schemaManager                   # internal field shown by PRO configdoc (bug), not an option
+client.batch_periodic_events   # PRO experimental tuning of periodic events (pings, refreshes)
+client.queue_initial_cap       # PRO client message batching tuning
+client.queue_shrink_delay      # PRO client message batching tuning
+client.reply_without_queue     # PRO client message batching tuning

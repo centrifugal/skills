@@ -1,0 +1,14 @@
+{
+  "name": "centrifugal",
+  "owner": { "name": "Centrifugal Labs LTD" },
+  "metadata": { "description": "Agent skills for Centrifugo and its SDKs" },
+  "plugins": [
+    {
+      "name": "centrifugo",
+      "description": "Build, configure and debug real-time features with Centrifugo v6 (OSS and PRO), its client SDKs and server SDKs.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/centrifugo"]
+    }
+  ]
+}

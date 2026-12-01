@@ -1,0 +1,92 @@
+name: check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Lint every skill (spec frontmatter, sizes, links, contents, traps, wording, versions in sync)
+        run: python3 tools/lint.py
+      - name: Version lists match maintainers/<skill>/versions.json
+        run: python3 tools/sync_versions.py --check
+      # centrifugo: the checks maintainers/centrifugo/checks.json enables
+      - name: "centrifugo: fetch released Centrifugo OSS and PRO binaries (versions.json)"
+        run: sh tools/centrifugo/fetch_binaries.sh
+      - name: "centrifugo: option paths and JSON configs against configdoc / checkconfig --strict"
+        run: python3 tools/centrifugo/check_config_refs.py
+      - name: "centrifugo: feature coverage (every namespace option / section mentioned or deliberately omitted)"
+        run: python3 tools/centrifugo/check_config_refs.py --snapshot && python3 tools/centrifugo/check_coverage.py
+      - name: "centrifugo: bundled probe script against a real Centrifugo"
+        run: python3 tools/centrifugo/test_probe.py
+      - name: One-line installer (from a tarball of this checkout), every skill and one skill
+        run: |
+          mkdir -p /tmp/pkg/skills-main /tmp/proj /tmp/proj1
+          cp -R skills install.sh /tmp/pkg/skills-main/
+          tar -czf /tmp/skills.tar.gz -C /tmp/pkg skills-main
+          cd /tmp/proj && SKILLS_TARBALL=/tmp/skills.tar.gz sh "$GITHUB_WORKSPACE/install.sh"
+          for s in $(cd "$GITHUB_WORKSPACE/skills" && ls); do
+            test -f "/tmp/proj/.claude/skills/$s/SKILL.md"
+            test -f "/tmp/proj/.agents/skills/$s/SKILL.md"
+          done
+          test -f /tmp/proj/.agents/skills/centrifugo/scripts/probe.py
+          cd /tmp/proj1 && SKILLS_TARBALL=/tmp/skills.tar.gz sh "$GITHUB_WORKSPACE/install.sh" --skill centrifugo
+          test "$(ls /tmp/proj1/.claude/skills)" = centrifugo
+
+  examples:
+    # Marked examples of the skills whose checks.json has "examples": true (today: centrifugo). A new skill with
+    # examples gets its own `--skill` in the run line (or drop --skill to build every such skill).
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { lang: go,     os: ubuntu-latest }
+          - { lang: ts,     os: ubuntu-latest }
+          - { lang: js,     os: ubuntu-latest }
+          - { lang: py,     os: ubuntu-latest }
+          - { lang: rust,   os: ubuntu-latest }
+          - { lang: csharp, os: ubuntu-latest }
+          - { lang: dart,   os: ubuntu-latest }
+          - { lang: php,    os: ubuntu-latest }
+          - { lang: ruby,   os: ubuntu-latest }
+          - { lang: java,   os: ubuntu-latest }
+          - { lang: kotlin, os: ubuntu-latest }
+          - { lang: swift,  os: macos-latest }
+    runs-on: ${{ matrix.os }}
+    name: examples (${{ matrix.lang }})
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - if: matrix.lang == 'go'
+        uses: actions/setup-go@v5
+        with: { go-version: "stable" }
+      - if: matrix.lang == 'ts' || matrix.lang == 'js'
+        uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - if: matrix.lang == 'rust'
+        uses: dtolnay/rust-toolchain@stable
+      - if: matrix.lang == 'csharp'
+        uses: actions/setup-dotnet@v4
+        with: { dotnet-version: "10.0.x" }
+      - if: matrix.lang == 'dart'
+        uses: dart-lang/setup-dart@v1
+      - if: matrix.lang == 'php'
+        uses: shivammathur/setup-php@v2
+        with: { php-version: "8.4", tools: composer }
+      - if: matrix.lang == 'ruby'
+        uses: ruby/setup-ruby@v1
+        with: { ruby-version: "3.4" }
+      - if: matrix.lang == 'java' || matrix.lang == 'kotlin'
+        uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - if: matrix.lang == 'java' || matrix.lang == 'kotlin'
+        uses: gradle/actions/setup-gradle@v4
+      - name: Build every marked example against the pinned SDK version
+        run: python3 tools/check_examples.py --skill centrifugo --lang ${{ matrix.lang }} --python python3

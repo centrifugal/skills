@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions about Centrifugo
+    url: https://github.com/centrifugal/centrifugo/discussions
+    about: Ask general Centrifugo questions in the Centrifugo discussions.
+  - name: Security vulnerability
+    url: https://github.com/centrifugal/skills/security
+    about: Report vulnerabilities privately, see SECURITY.md.

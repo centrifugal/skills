@@ -1,0 +1,4 @@
+{
+  "prompt": "We run Centrifugo PRO v6 (binary on PATH as `centrifugo`). Our moderators need a command-line tool. Write admin.py (Python 3; you may use the official Centrifugo Python server SDK or plain HTTP) that reads the server API endpoint from CENTRIFUGO_API_URL (for example http://localhost:8000/api) and the API key from CENTRIFUGO_API_KEY, with these commands:\n- `python admin.py online <user>`: prints only the number of currently active connections of that user across the cluster.\n- `python admin.py block <user> <seconds>`: bans the user for that many seconds: their current connections are dropped right away and they cannot connect again until the ban ends.\n- `python admin.py unblock <user>`: lifts the ban.\nCreate a virtualenv at .venv with any dependencies; the checker runs `.venv/bin/python admin.py ...`.",
+  "edition": "pro", "tags": ["pro"], "timeout": 1200
+}

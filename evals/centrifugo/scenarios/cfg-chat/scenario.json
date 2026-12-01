@@ -1,0 +1,4 @@
+{
+  "prompt": "Create config.json for Centrifugo v6 (single node, in-memory engine) for a chat app.\n- Clients authenticate with HMAC-SHA256 JWT connection tokens signed with the secret `chat-secret-0123456789abcdef0123`.\n- The backend calls the HTTP server API with the API key `chat-api-key`.\n- The browser app runs at http://localhost:3000 and connects over WebSocket.\n- Rooms are channels in namespace `chat` (for example `chat:room1`). Any authenticated user may subscribe to any room.\n- Keep the last 100 messages of a room for 1 hour, and make clients that reconnect get the messages they missed automatically, even if the client code does not ask for it.\n- Show who is online in a room, and push join/leave events to room subscribers automatically.\n- Clients must not publish to rooms directly (messages go through the backend).\nUse the config format of the `centrifugo` binary on PATH and validate it.",
+  "edition": "oss", "tags": ["config"], "timeout": 900
+}

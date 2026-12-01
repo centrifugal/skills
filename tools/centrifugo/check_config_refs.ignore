@@ -1,0 +1,5 @@
+# Inline-code tokens that look like config options but are API methods or SDK names. One per line.
+history_remove
+history_all
+presence_stats
+client.state

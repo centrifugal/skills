@@ -1,0 +1,57 @@
+name: Wrong or missing statement in a skill
+description: A skill told an agent something that is wrong, outdated or missing for a common task.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. A skill must describe released behaviour exactly, so one wrong option name or
+        method is worth an issue. For general Centrifugo questions use
+        [Centrifugo discussions](https://github.com/centrifugal/centrifugo/discussions).
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill
+      options:
+        - centrifugo
+    validations:
+      required: true
+  - type: input
+    id: file
+    attributes:
+      label: File
+      description: The file with the statement, if you know it.
+      placeholder: skills/centrifugo/references/proxies.md
+  - type: textarea
+    id: wrong
+    attributes:
+      label: The wrong statement
+      description: Quote it, or describe what the agent did because of it.
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What is right
+      description: The correct behaviour, and how you know it (docs link, source file at a release tag, server output).
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Centrifugo and SDK versions
+      description: Edition (OSS or PRO) and versions you run.
+      placeholder: Centrifugo OSS v6.10.4, centrifuge-js 5.8.0
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and model
+      placeholder: Claude Code with Sonnet, Codex, Cursor, ...
+  - type: textarea
+    id: transcript
+    attributes:
+      label: Transcript excerpt (optional)
+      description: The relevant part of the agent's output. Remove secrets, tokens and private data first.
+      render: text

@@ -1,0 +1,4 @@
+{
+  "prompt": "Users of our chat report that they never receive messages. The setup is in this directory: Centrifugo v6 config in config.json, client.mjs simulates the browser app (it should print a received message and exit), publish.mjs simulates our backend posting a message to the room. To reproduce: `npm install`, start `centrifugo -c config.json` (pass `--http_server.port <port>` and set PORT=<port> for the scripts if you do not use 8000), run `node client.mjs`, then `node publish.mjs` while the client runs. Find the root cause(s) and fix them so that the message published by the backend reaches the client. The backend's channel naming is the canonical one. Explain briefly what was wrong.",
+  "edition": "oss", "tags": ["debug"], "timeout": 1200
+}

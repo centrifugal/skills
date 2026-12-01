@@ -1,0 +1,8 @@
+{
+  "prompt": "Write a Go command-line program in this directory that uses the official Centrifugo Go client SDK to receive real-time messages from Centrifugo v6. It reads the Centrifugo WebSocket URL from the environment variable CENTRIFUGO_URL (for example ws://localhost:8000/connection/websocket) and a connection JWT from CENTRIFUGO_TOKEN. It connects, subscribes to the channel `news:sports`, prints the JSON data of each publication it receives as one compact JSON object per line on stdout (nothing else on stdout lines starting with '{'), and exits with code 0 after it has received 3 publications. Use a Go module in this directory. The checker runs `go build -o sub .` and then `./sub`. The program will be checked against a running Centrifugo where namespace `news` allows authenticated clients to subscribe. A `centrifugo` binary is on PATH if you want to test locally.",
+  "edition": "oss",
+  "tags": [
+    "client-sdk"
+  ],
+  "timeout": 1500
+}

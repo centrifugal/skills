@@ -1,0 +1,12 @@
+{
+  "client": {
+    "token": { "hmac_secret_key": "dbg-secret-0123456789abcdef0123456" },
+    "allowed_origins": ["http://localhost:3000"]
+  },
+  "http_api": { "key": "dbg-api-key" },
+  "channel": {
+    "namespaces": [
+      { "name": "chat", "presence": true, "history_size": 50, "history_ttl": "600s" }
+    ]
+  }
+}
