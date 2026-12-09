@@ -4,6 +4,8 @@ Spec = gocent@v4.0.0:spec.md (server SDK spec 0.4). Per-language names are
 verified in the per-SDK sources files (server-go.md ... server-csharp.md);
 the rows below add what was checked for this file only.
 
+Re-verified for `centrifugo@v6.10.5` (2026-12-09): `git diff v6.10.4 v6.10.5` changes only `client.rate_limit` (new), `client.allowed_origins` enforcement on HTTP-based transports, the JWKS trailing-slash fix and configdoc doc tags; the centrifuge lib pin is unchanged. Docs at `7aadd0e6c`. Rows marked v6.10.5 were added then; the rest hold unchanged.
+
 | Fact | Source |
 |---|---|
 | Package names, install lines | docs/server/server_sdks.md "Official SDKs"; pycent@v6.0.0:pyproject.toml `name = "cent"`; jscent@1.0.0:package.json `"name": "jscent"` (npm 1.0.0); phpcent@v7.0.0:composer.json `centrifugal/phpcent`; rubycent@v5.0.0:cent.gemspec `spec.name = "cent"`; rustcent@v0.2.1:crates/cent/Cargo.toml `name = "cent"`; csharpcent@v0.3.0:src/Centrifugal.Cent/Centrifugal.Cent.csproj `PackageId` |

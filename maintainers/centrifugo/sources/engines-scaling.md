@@ -2,6 +2,8 @@
 
 Centrifugo `centrifugo@v6.10.4` worktree; centrifuge lib `v0.40.2-0.20261130164511-7cc792c292fb`; docs at 95891eb1b. Redis/NATS/PostgreSQL not run; facts from source and docs.
 
+Re-verified for `centrifugo@v6.10.5` (2026-12-09): `git diff v6.10.4 v6.10.5` changes only `client.rate_limit` (new), `client.allowed_origins` enforcement on HTTP-based transports, the JWKS trailing-slash fix and configdoc doc tags; the centrifuge lib pin is unchanged. Docs at `7aadd0e6c`. Rows marked v6.10.5 were added then; the rest hold unchanged.
+
 | Fact | Source |
 |---|---|
 | Engine types memory/redis; broker types memory/redis/nats/postgres (+ unreleased `redisnats` gated by `enable_unreleased_features`); presence manager memory/redis; map broker memory/redis/postgres; controller postgres | internal/app/engine.go `configureEngines`, `configureMapBroker`; internal/config/validate.go `knownBrokers`; internal/controllers/controllers.go |

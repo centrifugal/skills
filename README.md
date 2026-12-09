@@ -80,7 +80,7 @@ Checked against the source code at these release tags:
 <!-- versions:centrifugo:start -->
 | Component | Version |
 |---|---|
-| Centrifugo (OSS and PRO) | v6.10.4 |
+| Centrifugo (OSS and PRO) | v6.10.5 |
 | Client SDKs | centrifuge-js 5.8.0, centrifuge-swift 0.11.0, centrifuge-dart 0.21.0, centrifuge-java 0.8.1, centrifuge-go 0.13.0, centrifuge-python 0.7.0, centrifuge-client (Rust) 0.1.3, Centrifugal.Centrifuge (.NET) 0.1.1 |
 | Server SDKs | cent (Python) 6.0.0, gocent 4.0.0, jscent 1.0.0, phpcent 7.0.0, cent (Ruby) 5.0.0, cent (Rust) 0.2.1, Centrifugal.Cent (.NET) 0.3.0 |
 <!-- versions:centrifugo:end -->

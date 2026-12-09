@@ -658,6 +658,16 @@ client.proxy.refresh.http_headers
 client.proxy.refresh.include_connection_meta
 client.proxy.refresh.timeout
 client.queue_max_size
+client.rate_limit
+client.rate_limit.action
+client.rate_limit.client_command
+client.rate_limit.client_command.enabled
+client.rate_limit.client_command.total
+client.rate_limit.client_command.total.action
+client.rate_limit.client_command.total.buckets
+client.rate_limit.client_command.total.buckets[].interval
+client.rate_limit.client_command.total.buckets[].rate
+client.rate_limit.client_command.total.enabled
 client.recovery_max_publication_limit
 client.stale_close_delay
 client.subscribe_to_user_personal_channel
@@ -1131,7 +1141,6 @@ map_broker.redis.tls.server_ca_pem
 map_broker.redis.tls.server_name
 map_broker.redis.user
 map_broker.type
-namespaceOptions
 node
 node.info_metrics_aggregate_interval
 node.name

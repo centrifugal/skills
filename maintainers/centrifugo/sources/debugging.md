@@ -2,6 +2,8 @@
 
 Every quoted log message was grepped in `centrifugo@v6.10.4` (internal/**, non-test) or the pinned centrifuge lib `v0.40.2-0.20261130164511-7cc792c292fb` (`newLogEntry`/`newErrorLogEntry`), with the level from the call. Many were also observed by running the v6.10.4 binary on port 19000 (2026-12-01). Docs at 95891eb1b.
 
+Re-verified for `centrifugo@v6.10.5` (2026-12-09): `git diff v6.10.4 v6.10.5` changes only `client.rate_limit` (new), `client.allowed_origins` enforcement on HTTP-based transports, the JWKS trailing-slash fix and configdoc doc tags; the centrifuge lib pin is unchanged. Docs at `7aadd0e6c`. Rows marked v6.10.5 were added then; the rest hold unchanged.
+
 | Fact | Source |
 |---|---|
 | Startup line `serving ... endpoints on :PORT`, `error validating config` (fatal) | run; internal/app |
@@ -33,3 +35,4 @@ Every quoted log message was grepped in `centrifugo@v6.10.4` (internal/**, non-t
 | info refresh ~3 s | centrifuge config.go `nodeInfoPublishInterval` |
 | Event handler exception → code 2 | centrifuge-js@5.8.0 src/centrifuge.ts `_handlerFailed` |
 | SIGHUP scope | internal/app/lifecycle.go `reload` |
+| v6.10.5: 403 on any transport for disallowed origin; rate limit 111/3013 row, 3013 metric | centrifugo@v6.10.5 internal/middleware/cors.go; internal/clientratelimit/limiter.go; docs `server/configuration.md` `client.rate_limit` |

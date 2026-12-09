@@ -2,6 +2,8 @@
 
 centrifuge lib `github.com/centrifugal/centrifuge@v0.40.2-0.20261130164511-7cc792c292fb` (pinned by centrifugo@v6.10.4 go.mod). Centrifugo `v6.10.4` worktree + binary run on port 19000. centrifuge-js `5.8.0`. Docs at 95891eb1b.
 
+Re-verified for `centrifugo@v6.10.5` (2026-12-09): `git diff v6.10.4 v6.10.5` changes only `client.rate_limit` (new), `client.allowed_origins` enforcement on HTTP-based transports, the JWKS trailing-slash fix and configdoc doc tags; the centrifuge lib pin is unchanged. Docs at `7aadd0e6c`. Rows marked v6.10.5 were added then; the rest hold unchanged.
+
 | Fact | Source |
 |---|---|
 | Client error codes, messages, temporary flags (100–113) | centrifuge errors.go |
@@ -34,3 +36,4 @@ centrifuge lib `github.com/centrifugal/centrifuge@v0.40.2-0.20261130164511-7cc79
 |---|---|
 | 104 = RPC method in unknown RPC namespace; 108 = no RPC proxy enabled | centrifugo v6.10.4 internal/proxy/rpc_handler.go L65-80; centrifuge module v0.40.2-0.20261130164511-7cc792c292fb (pinned by centrifugo v6.10.4) client.go L3812 |
 | Disconnect reason ≤ 123 bytes: close frame payload ≤ 125 (2-byte code + reason); longer → `WriteControl` returns `errInvalidControlFrame` and the conn is closed without the close frame | centrifuge module v0.40.2-0.20261130164511-7cc792c292fb (pinned by centrifugo v6.10.4) internal/websocket/conn.go L33, L435-436; handler_websocket.go L746-751 (disconnect.go comment says "less than 127", imprecise) |
+| v6.10.5: 111 from `client.rate_limit` reject, 3013 from disconnect action | centrifugo@v6.10.5 internal/clientratelimit/limiter.go `OnCommandRead` |

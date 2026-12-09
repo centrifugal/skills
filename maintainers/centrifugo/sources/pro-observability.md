@@ -3,6 +3,8 @@
 Docs at `centrifugal.dev` main `95891eb1b`; PRO v6.10.4 binary as in
 `pro-overview.md` sources.
 
+Re-verified for PRO v6.10.5 (2026-12-09) against the v6.10.5 release notes, the PRO binary's `configdoc -m` / `checkconfig` and docs at `7aadd0e6c`. Rows marked v6.10.5 were added then; the rest hold unchanged.
+
 | Fact | Source |
 |---|---|
 | ClickHouse config, native TCP, options and defaults, `export_users`/`export_channels`, `grpc_metadata` lowercase | docs `pro/analytics.md` "Configuration", "Per-export tuning options" |
@@ -18,3 +20,4 @@ Docs at `centrifugal.dev` main `95891eb1b`; PRO v6.10.4 binary as in
 | `info` `process: {cpu, rss}` | docs `pro/process_stats.md`; run: `{'cpu': 0.2, 'rss': 97484800}` |
 | License metric alert | docs `pro/observability_enhancements.md` "License" |
 | Sentry options | docs `pro/observability_enhancements.md` "Sentry integration" |
+| v6.10.5: default start fails without ClickHouse or on schema check; `skip_ping_on_start` starts anyway, background schema setup with retries, error log per attempt, events dropped meanwhile | PRO v6.10.5 `configdoc -m -s clickhouse_analytics`; PRO v6.10.5 release notes (docs `pro/analytics.md` stale, see doc-mismatches.md) |

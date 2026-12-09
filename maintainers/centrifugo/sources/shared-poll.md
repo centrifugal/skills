@@ -2,6 +2,8 @@
 
 Shared poll is in OSS v6.10.4 (namespace `subscription_type: "shared_poll"`). Centrifugo `centrifugo@v6.10.4` worktree; centrifuge lib `v0.40.2-0.20261130164511-7cc792c292fb`; centrifuge-js `5.8.0`; docs at 95891eb1b. Not run end to end (no backend written); facts from source and docs.
 
+Re-verified for `centrifugo@v6.10.5` (2026-12-09): `git diff v6.10.4 v6.10.5` changes only `client.rate_limit` (new), `client.allowed_origins` enforcement on HTTP-based transports, the JWKS trailing-slash fix and configdoc doc tags; the centrifuge lib pin is unchanged. Docs at `7aadd0e6c`. Rows marked v6.10.5 were added then; the rest hold unchanged.
+
 | Fact | Source |
 |---|---|
 | Experimental since v6.8.0, only centrifuge-js | docs/server/shared_poll.md caution |

@@ -63,7 +63,7 @@ API key gives HTTP 401 with an empty body (and error log `API key is empty` when
 
 | Symptom | Log line (level) | Fix |
 |---|---|---|
-| Browser: WebSocket fails, HTTP 403 | `request Origin is not authorized due to empty allowed_origins` or `request Origin is not authorized` (info, `origin`, `allowed_origins`) | Add the exact page origin to `client.allowed_origins`. |
+| Browser: connection fails with HTTP 403 (any transport) | `request Origin is not authorized due to empty allowed_origins` or `request Origin is not authorized` (info, `origin`, `allowed_origins`) | Add the exact page origin to `client.allowed_origins`. |
 | HTTP 404 on the connection URL | `http request` with `status: 404` (debug only) | Path is `/connection/websocket`; uni/SSE/HTTP-stream endpoints exist only when enabled. |
 | Disconnect `3500 invalid token` | `invalid connection token` (info, `error`: `invalid token: signature is not valid`, `invalid token: token format is not valid`, ...) | Same key/algorithm as `client.token.hmac_secret_key` / `rsa_public_key` / JWKS; JWT must be `header.payload.signature`. |
 | Connect error `109 token expired` | `client command error` (info, `code: 109`) | `exp` in the past or in milliseconds; issue fresh tokens via `getToken`. |
@@ -71,6 +71,7 @@ API key gives HTTP 401 with an empty body (and error log `API key is empty` when
 | Connect error `102 unknown channel` | `error verifying connection token` (error, `error`: `102: unknown channel`) | The token `channels` claim lists a channel whose namespace is not configured. |
 | Disconnect `3504 connection limit` | `limit of connections for user reached` (info) | `client.user_connection_limit`. |
 | New connections refused | `node connection limit reached` (warn) | `client.connection_limit` / `client.connection_rate_limit`. |
+| Commands fail with `111`, or disconnects `3013` (reconnect loop right after connect) | Metric `centrifugo_client_num_server_disconnects{code="3013"}` | `client.rate_limit` too tight: the short bucket must exceed the connect burst (subscribes). |
 
 ### Subscribe
 
@@ -130,7 +131,7 @@ Nothing is logged for these; check the reply or client state.
 | `join_leave` on but client did not ask and no `force_push_join_leave` | No events | Set `force_push_join_leave: true`. |
 | Delta requested but not applied | Publications arrive without `delta: true` | `allowed_delta_types`, history, positioning/recovery, no tags filter, publish with `delta: true` or `delta_publish`. |
 | Publishing to a channel nobody listens to | API returns success | Check `channels`; nothing is stored unless history is on. |
-| `allowed_origins` is fine but SSE/HTTP-stream blocked in browser | Browser console CORS error (server only logs the origin line) | Origin must match; `/emulation` must be proxied. |
+| `allowed_origins` is fine but SSE/HTTP-stream blocked in browser | Browser console CORS error | Origin must match exactly; `/emulation` must be proxied to Centrifugo. |
 | An exception in a centrifuge-js event handler | Client goes to `disconnected` with code 2 (`badProtocol`), no reconnect | Catch errors inside handlers. |
 | Unidirectional `EventSource` reconnect loop | Repeated `disconnect` push with `3500`, browser keeps reconnecting | Close the `EventSource` on 35xx codes; refresh the token. |
 

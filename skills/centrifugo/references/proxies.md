@@ -119,7 +119,7 @@ Response object: exactly one of `result`, `error`, `disconnect`. Always answer H
 ## Headers and metadata
 
 - Only listed headers are forwarded; names are case-insensitive. `Content-Type: application/json` is always set.
-- Cookie-based auth: the browser must send the cookie to the Centrifugo origin (same site), list `Cookie` in `http_headers`, and set `client.allowed_origins` (otherwise CSRF via WebSocket is possible).
+- Cookie-based auth: the browser must send the cookie to the Centrifugo origin (same site), list `Cookie` in `http_headers`, and set `client.allowed_origins` to exact origins (otherwise any website can connect as the user).
 - Never put identity headers set by your gateway (e.g. `X-User-Id`) into `emulated_headers`; clients can forge them.
 
 ## Minimal backend (Node.js / Express)

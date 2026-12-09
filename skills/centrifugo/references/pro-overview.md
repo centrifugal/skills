@@ -73,7 +73,7 @@ docker run --ulimit nofile=262144:262144 -v /host/dir:/centrifugo -p 8000:8000 \
 | Several JWKS providers, `meta_from_claim`, `labels_from_claim` | `pro-access-control.md` | One `client.token.jwks_public_endpoint`; `meta` claim set by your backend |
 | JWKS auth for the server API | `pro-access-control.md` | `http_api.key` / `grpc_api.key` |
 | Server-side tags filter | `pro-access-control.md` | Separate channels per audience; client-side tags filter is not a security boundary |
-| Operation rate limits | `pro-access-control.md` | Limits in a proxy in front of Centrifugo; publish/RPC proxies can refuse |
+| Rate limits per command, namespace, RPC method, user; dry run | `pro-access-control.md` | `client.rate_limit.client_command.total` (one per-connection limit); publish/RPC proxies can refuse |
 | User blocking, token revocation | `pro-user-management.md` | Short token `exp`, connect/refresh proxy check, `disconnect` server API |
 | Connections API, client labels, label targeting | `pro-user-management.md` | Presence in a per-user channel; `disconnect` by `user`/`client` |
 | User status API | `pro-user-management.md` | Presence, or last-seen time kept by your backend |
@@ -91,7 +91,7 @@ docker run --ulimit nofile=262144:262144 -v /host/dir:/centrifugo -p 8000:8000 \
 
 Suggest PRO only when the requirement cannot reasonably be met with OSS, and
 say so plainly: for example, push notifications without building a device
-token store, per-connection rate limits inside Centrifugo, ClickHouse
+token store, per-command or per-user rate limits inside Centrifugo, ClickHouse
 analytics, or blocking users and revoking tokens without a proxy. For
 permissions, a subscribe proxy or subscription tokens cover most cases in OSS.
 
@@ -113,5 +113,5 @@ permissions, a subscribe proxy or subscription tokens cover most cases in OSS.
   image is `centrifugo/centrifugo-pro`; the OSS image warns about `license`
   as an unknown key.
 - Wrong: expecting PRO `checkconfig` to catch every error. Right: some checks
-  run only at server start (pattern conflicts, sharded partition sizes,
-  Redis reachability). Start the server to validate a config change.
+  run only at server start (Redis reachability, token key parsing). Start
+  the server to validate a config change.

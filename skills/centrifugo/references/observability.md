@@ -38,7 +38,7 @@ Metrics to watch (labels in braces; the full list is in `/metrics` itself):
 | `centrifugo_node_num_nodes` | Cluster size seen by the node; less than expected = broker/controller problem |
 | `centrifugo_client_connections_accepted{transport,accept_protocol,client_name,client_version}` | Connection rate; `client_name`/`client_version` show SDK versions |
 | `centrifugo_client_num_reply_errors{method,code,channel_namespace}` | Client command errors by code (`103` permission, `102` unknown channel, `109` token expired) |
-| `centrifugo_client_num_server_disconnects{code}` | Server-initiated disconnects (`3008` slow, `3012` no pong, `3500` invalid token) |
+| `centrifugo_client_num_server_disconnects{code}` | Server-initiated disconnects (`3008` slow, `3012` no pong, `3013` rate limit, `3500` invalid token) |
 | `centrifugo_client_num_server_unsubscribes{code,channel_namespace}` | `2500` = insufficient state (message loss detected) |
 | `centrifugo_client_recover{recovered,has_recovered_publications,channel_namespace}` | Recovery success ratio |
 | `centrifugo_api_command_duration_seconds_histogram{method,protocol}` | Server API latency |

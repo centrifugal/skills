@@ -3,7 +3,7 @@
  "components": {
   "centrifugo": {
    "repo": "centrifugal/centrifugo",
-   "verified": "v6.10.4",
+   "verified": "v6.10.5",
    "package": "binary / docker centrifugo/centrifugo",
    "files": [
     "SKILL.md",
@@ -28,7 +28,7 @@
   },
   "centrifugo-pro": {
    "repo": "centrifugal/centrifugo-pro",
-   "verified": "v6.10.4",
+   "verified": "v6.10.5",
    "package": "binary / docker centrifugo/centrifugo-pro",
    "source": "public docs + release binary only",
    "files": [

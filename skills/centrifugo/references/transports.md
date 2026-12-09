@@ -130,12 +130,20 @@ cross-site use:
 |---|---|---|
 | unset / `[]` (default) | Rejected; info log `request Origin is not authorized due to empty allowed_origins` | Allowed |
 | `["https://app.example.com", "https://*.example.com"]` | Allowed if matching; else info log `request Origin is not authorized` | Allowed |
-| `["*"]` | Allowed; warn log `usage of allowed_origins * is discouraged for security reasons, consider setting exact list of origins` | Allowed |
+| `["*"]` | Allowed; warn log at start `client.allowed_origins is set to "*": browser connections are accepted from any website. …` | Allowed |
 
-WebSocket upgrade from a disallowed origin gets HTTP 403. HTTP-based endpoints
-(`sse`, `http_stream`, `uni_sse`, `uni_http_stream`, `/emulation`) answer without CORS
-headers, so the browser blocks the response. Patterns may omit the scheme
-(`*.example.com`). The value must match the page origin exactly
+A disallowed origin (also `Origin: null`) gets HTTP 403 on every connection
+endpoint: WebSocket, WebTransport, `http_stream`, `sse`, the uni transports,
+`/emulation` (the HTTP-based ones since v6.10.5). Also:
+
+- A request the browser marks `Sec-Fetch-Site: same-origin` is always
+  allowed: a page served from Centrifugo's own origin works with empty
+  `allowed_origins`. Still list the origin for browsers without Fetch Metadata.
+- Cross-site navigations and resource loads (links, `<img>`, `<iframe>`)
+  get 403, unless `allowed_origins` is `["*"]`.
+
+Patterns may omit the scheme (`*.example.com`). A wildcard trusts every
+matching subdomain. The value must match the page origin exactly
 (`https://app.example.com`, no trailing slash, port included if non-default).
 
 ## Ping/pong and timeouts
@@ -191,6 +199,7 @@ endpoints stay on `http_server.port`).
 - Wrong: `EventSource` with POST body or custom headers → Right: `cf_connect` query parameter (GET).
 - Wrong: GET to `/connection/uni_http_stream` → Right: POST with JSON body.
 - Wrong: `allowed_origins: ["*"]` with cookie/connect-proxy auth → Right: exact origins (prevents cross-site connections).
+- Wrong: cross-origin SSE/HTTP-streaming with empty `allowed_origins` (worked before v6.10.5) → Right: list the page origin; it now gets 403 like WebSocket.
 - Wrong: proxy idle timeout 30s with `ping_interval` 25s under load → Right: comfortably above, e.g. 60s.
 - Wrong: SockJS transport → Right: removed in v6; use `http_stream`/`sse` fallbacks.
 - Wrong: sticky sessions to make SSE/HTTP-streaming work across nodes → Right: not needed; use a shared broker.

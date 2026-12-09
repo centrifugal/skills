@@ -2,6 +2,8 @@
 
 Centrifugo source: `centrifugo@v6.10.4` (worktree of the tag). centrifuge-js: `centrifuge-js@5.8.0`. jscent: `jscent@1.0.0`. Docs: `centrifugal.dev/docs` at 95891eb1b.
 
+Re-verified for `centrifugo@v6.10.5` (2026-12-09): `git diff v6.10.4 v6.10.5` changes only `client.rate_limit` (new), `client.allowed_origins` enforcement on HTTP-based transports, the JWKS trailing-slash fix and configdoc doc tags; the centrifuge lib pin is unchanged. Docs at `7aadd0e6c`. Rows marked v6.10.5 were added then; the rest hold unchanged.
+
 | Fact | Source |
 |---|---|
 | Namespace options `history_size`, `history_ttl`, `history_meta_ttl`, `force_recovery`, `recovery_max_publication_limit`, `allow_user_limited_channels`, `presence`, `allowed_delta_types`, `delta_publish`, `subscription_type` | centrifugo@v6.10.4:internal/configtypes/namespace.go (`ChannelOptions` json tags) |

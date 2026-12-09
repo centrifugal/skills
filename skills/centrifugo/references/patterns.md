@@ -226,6 +226,8 @@ changes.
   recovery or idempotency.
 - `client.allowed_origins` lists your web origins exactly. No `"*"` in
   production; no `client.insecure`.
+- Public clients: `client.rate_limit` with `action: disconnect` and a
+  per-IP connection limit in front of Centrifugo.
 - Secrets (`client.token.hmac_secret_key`, `http_api.key`) come from env vars
   (`CENTRIFUGO_CLIENT_TOKEN_HMAC_SECRET_KEY`, `CENTRIFUGO_HTTP_API_KEY`), not
   from committed files.

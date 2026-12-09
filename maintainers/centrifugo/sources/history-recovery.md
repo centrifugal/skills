@@ -2,6 +2,8 @@
 
 Centrifugo `centrifugo@v6.10.4` (worktree of the tag; binary built from it and run on port 19000 on 2026-12-01). centrifuge lib `github.com/centrifugal/centrifuge@v0.40.2-0.20261130164511-7cc792c292fb` (go.mod of the tag, module cache). centrifuge-js `5.8.0` (worktree of the tag, built with rollup). Docs `centrifugal.dev/docs` at 95891eb1b. "run" = observed with the v6.10.4 binary using raw JSON protocol over WebSocket and the HTTP API.
 
+Re-verified for `centrifugo@v6.10.5` (2026-12-09): `git diff v6.10.4 v6.10.5` changes only `client.rate_limit` (new), `client.allowed_origins` enforcement on HTTP-based transports, the JWKS trailing-slash fix and configdoc doc tags; the centrifuge lib pin is unchanged. Docs at `7aadd0e6c`. Rows marked v6.10.5 were added then; the rest hold unchanged.
+
 | Fact | Source |
 |---|---|
 | Namespace option names/meanings (history_*, force/allow_recovery, force_recovery_mode, auto_cache_recover, force/allow_positioning, allowed_delta_types, delta_publish, allow_tags_filter) | internal/configtypes/namespace.go `ChannelOptions` tags |

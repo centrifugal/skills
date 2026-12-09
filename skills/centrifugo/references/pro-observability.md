@@ -40,6 +40,11 @@ row per client command: `client`, `user`, `op`, `channel`, `method`,
 TLS, per-user/channel export filters): `centrifugo configdoc -m -s
 clickhouse_analytics`.
 
+By default the node does not start when ClickHouse is unreachable or the
+schema check fails. `skip_ping_on_start: true` makes ClickHouse optional:
+the node starts, schema setup is retried in the background (error log per
+attempt), and events are dropped until ClickHouse is reachable.
+
 Example: throttled publishes per user in the last hour.
 
 ```sql

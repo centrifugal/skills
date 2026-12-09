@@ -6,6 +6,8 @@ Centrifugo OSS v6.10.4 release binary, on local ports with Redis on localhost
 (throwaway prefixes). "run" = observed with these binaries. No PRO source was
 read to write text.
 
+Re-verified for PRO v6.10.5 (2026-12-09) against the v6.10.5 release notes, the PRO binary's `configdoc -m` / `checkconfig` and docs at `7aadd0e6c`. Rows marked v6.10.5 were added then; the rest hold unchanged.
+
 | Fact | Source |
 |---|---|
 | `version` output `Centrifugo PRO v6.10.4 (…)` vs `Centrifugo v6.10.4 (…)` | run: `centrifugo-pro version`, `centrifugo-oss version` |
@@ -27,5 +29,6 @@ read to write text.
 | Releases repo, `install_pro.sh`, image `centrifugo/centrifugo-pro`, distroless tags, UID 65532, DEB/RPM names, Helm values | docs `pro/install_and_run.md` (examples use v6.10.3; tag pattern assumed for v6.10.4) |
 | OSS `install.sh` | docs `getting-started/installation.md` |
 | Feature list and OSS alternatives | docs `pro/overview.md`, each PRO page's intro |
-| Some errors only at start (pattern conflict, partition sizes, Redis) | run: `checkconfig` exit 0 then fatal on start for conflicting patterns, `use_precomputed_partition_tags` with 100, unreachable Redis shard |
+| Some errors only at start (Redis reachability, token key parsing) | run PRO v6.10.5: `rsa_public_key: "not-a-pem"` → `checkconfig` exit 0, start fatal `error parsing RSA public key: key must be PEM encoded`; pattern conflicts and partition counts now fail `checkconfig` (exit 1) |
 | Skipped: dictionary compression (`draft: true`), ephemeral client publications (`pro/draft_client_publications.md`, not in sidebar, no `schemas` option in `configdoc`), shared poll relay (marked in progress) | docs; `src/sidebars.js`; `configdoc -m` |
+| v6.10.5: OSS has a per-connection command limit; PRO row reworded to per-command/per-user | docs `server/configuration.md` `client.rate_limit`, `pro/rate_limiting.md` intro |

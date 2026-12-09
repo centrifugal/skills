@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.1.0 (2026-12-09)
+
+- `centrifugo` skill re-verified against Centrifugo (OSS and PRO) v6.10.5.
+- OSS `client.rate_limit` (per-connection command limit, `reject` → `111` or `disconnect` → `3013`): config.md,
+  codes, debugging, observability, production checklist, and a requirement row in SKILL.md.
+- `client.allowed_origins` is enforced on every transport (HTTP-streaming, SSE, uni transports, `/emulation`);
+  `Sec-Fetch-Site: same-origin` and cross-site navigation rules: transports.md, config.md, SKILL.md gotcha.
+- PRO: rate limit `action` per limit and the `action` metric label; `checkconfig` now catches channel pattern
+  conflicts and partition counts; ClickHouse `skip_ping_on_start` keeps ClickHouse optional on start.
+
 ## v1.0.0 (2026-12-01)
 
 First public release.

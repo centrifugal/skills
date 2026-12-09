@@ -1,4 +1,4 @@
-# Centrifugo OSS v6.10.4 server API: method(request fields), from internal/apiproto/api.proto
+# Centrifugo OSS v6.10.5 server API: method(request fields), from internal/apiproto/api.proto
 batch(commands, parallel)
 publish(channel, data, b64data, skip_history, tags, idempotency_key, delta, version, version_epoch)
 broadcast(channels, data, b64data, skip_history, tags, idempotency_key, delta, version, version_epoch)

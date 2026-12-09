@@ -3,6 +3,8 @@
 Docs at `centrifugal.dev` main `95891eb1b`; PRO v6.10.4 `configdoc -m` and
 `checkconfig` (snippets exit 0).
 
+Re-verified for PRO v6.10.5 (2026-12-09) against the v6.10.5 release notes, the PRO binary's `configdoc -m` / `checkconfig` and docs at `7aadd0e6c`. Rows marked v6.10.5 were added then; the rest hold unchanged.
+
 | Fact | Source |
 |---|---|
 | Built-in JSON/Protobuf speedups | docs `pro/performance.md` |

@@ -2,6 +2,8 @@
 
 Centrifugo source: `centrifugo@v6.10.4` (worktree of the tag; binary built from it, runs on ports 18000+ on 2026-12-01). centrifuge lib: `github.com/centrifugal/centrifuge@v0.40.2-0.20261130164511-7cc792c292fb` (go.mod of the tag). Docs: `centrifugal.dev/docs` at 95891eb1b. "run" = observed with the v6.10.4 binary.
 
+Re-verified for `centrifugo@v6.10.5` (2026-12-09): `git diff v6.10.4 v6.10.5` changes only `client.rate_limit` (new), `client.allowed_origins` enforcement on HTTP-based transports, the JWKS trailing-slash fix and configdoc doc tags; the centrifuge lib pin is unchanged. Docs at `7aadd0e6c`. Rows marked v6.10.5 were added then; the rest hold unchanged.
+
 | Fact | Source |
 |---|---|
 | HTTP vs gRPC by endpoint prefix | internal/proxy/proxy.go `isHttpEndpoint`; grpc.go `grpc://` |
@@ -27,7 +29,7 @@ Centrifugo source: `centrifugo@v6.10.4` (worktree of the tag; binary built from 
 | Refresh errors not delivered; retried | docs proxy.md notes, "Unexpected error handling" |
 | Non-200 → 100 temporary; uni → 3004; transforms | proxy/http.go `statusCodeError`, `transformHTTPStatusError`; docs proxy.md; run (500 → `{"code":100,"temporary":true}` on subscribe and connect) |
 | Disconnect 4501 closes WebSocket | run |
-| Cookie auth + allowed_origins | docs proxy.md connect proxy danger block |
+| Cookie auth + allowed_origins (any website can connect as the user) | docs proxy.md connect proxy danger block; centrifugo@v6.10.5 internal/app/origin.go `*` warning text |
 | Express example | run against v6.10.4 (express 5.3.0) — same handlers as in the file, session lookup stubbed |
 
 ## Review fixes 2026-12-01

@@ -33,7 +33,7 @@ installed sources.
   and request fields (`label_filter`, `all_users`) are silently ignored by
   OSS too.
 <!-- versions:start -->
-- This skill was verified against Centrifugo v6.10.4 (OSS and PRO) and these SDK
+- This skill was verified against Centrifugo v6.10.5 (OSS and PRO) and these SDK
   releases: centrifuge-js 5.8, centrifuge-swift 0.11, centrifuge-dart 0.21,
   centrifuge-java 0.8, centrifuge-go 0.13, centrifuge-python 0.7,
   centrifuge-client (Rust) 0.1, Centrifugal.Centrifuge (.NET) 0.1, cent (Python)
@@ -113,6 +113,7 @@ Copy this checklist and work through it:
 | Large audiences, fast-changing values, many nodes | narrow channels, steady-pace publishing, JWT over proxies, recovery on Redis | patterns.md (Designing for scale), engines-scaling.md |
 | Publish from a DB transaction or a queue | async consumers (PostgreSQL outbox, Kafka, ...) | engines-scaling.md |
 | Push notifications (APNs, FCM, HMS; your backend registers devices, client SDKs are not involved) | PRO; with OSS your backend sends pushes itself | pro-push-notifications.md |
+| Limit how fast a client sends commands (flood protection) | `client.rate_limit` (per connection, all commands); PRO adds per-command/user limits | config.md, pro-access-control.md |
 | User blocking, token revocation, channel capabilities, CEL rules, ClickHouse analytics | PRO; OSS alternatives are in each file | pro-overview.md, then the pro-*.md file |
 
 ## Gotchas (each one breaks real projects)
@@ -123,8 +124,8 @@ Copy this checklist and work through it:
    `allowed_origins`) are ignored with a WARN. Always run
    `centrifugo checkconfig --strict`.
 2. **Browsers need `client.allowed_origins`** (for example
-   `["http://localhost:3000"]`). Otherwise the upgrade is rejected with 403
-   (`request Origin is not authorized`).
+   `["http://localhost:3000"]`). Otherwise cross-origin connections are
+   rejected with 403 on every transport (`request Origin is not authorized`).
 3. **Server SDK ≠ client SDK.** Python: `cent` publishes,
    `centrifuge-python` subscribes. JS: `jscent` (the server SDK) publishes,
    `centrifuge` (centrifuge-js) subscribes. Go: `gocent` vs `centrifuge-go`.

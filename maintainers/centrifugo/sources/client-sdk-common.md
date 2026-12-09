@@ -9,6 +9,8 @@ centrifuge-python `0.7.0`, centrifuge-rust `v0.1.3`, centrifuge-csharp
 Server behaviour: centrifugo `v6.10.4` worktree and its pinned centrifuge
 module (`v0.40.2-0.20261130164511-7cc792c292fb`, Go module cache).
 
+Re-verified for `centrifugo@v6.10.5` (2026-12-09): `git diff v6.10.4 v6.10.5` changes only `client.rate_limit` (new), `client.allowed_origins` enforcement on HTTP-based transports, the JWKS trailing-slash fix and configdoc doc tags; the centrifuge lib pin is unchanged. Docs at `7aadd0e6c`. Rows marked v6.10.5 were added then; the rest hold unchanged.
+
 | Fact | Source |
 |---|---|
 | Install names: npm `centrifuge`; pub `centrifuge`; SPM URL + product `SwiftCentrifuge`, pod `SwiftCentrifuge`; Maven `io.github.centrifugal:centrifuge-java`; Go module path; `pip install centrifuge-python`; crate `centrifuge-client` imported as `centrifuge`; NuGet `Centrifugal.Centrifuge` | js package.json; dart pubspec.yaml; swift Package.swift, SwiftCentrifuge.podspec, README; java README "Installation"; go go.mod; python pyproject.toml `name`, README; rust README lines 23-27; csharp README line 64 |

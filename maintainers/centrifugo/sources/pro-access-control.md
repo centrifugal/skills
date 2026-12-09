@@ -5,6 +5,8 @@ Docs at `centrifugal.dev` main `95891eb1b`; PRO/OSS v6.10.4 binaries as in
 `configdoc -m` (diffed against OSS `configdoc -m`). Snippets parsed and run
 through the PRO binary's `checkconfig` (all exit 0).
 
+Re-verified for PRO v6.10.5 (2026-12-09) against the v6.10.5 release notes, the PRO binary's `configdoc -m` / `checkconfig` and docs at `7aadd0e6c`. Rows marked v6.10.5 were added then; the rest hold unchanged.
+
 | Fact | Source |
 |---|---|
 | Permission order per op, PRO steps | docs `server/channel_permissions.md` (publish/history/presence models, Capabilities) |
@@ -12,7 +14,7 @@ through the PRO binary's `checkconfig` (all exit 0).
 | Subscription `allow` claim | docs `pro/capabilities.md`; run: sub token `allow: ["pub","hst"]` → history ok |
 | Caps lifetime/refresh rules, `hst`/`prs` removal behaviour | docs `pro/capabilities.md` "Expiration", "Revoking" |
 | `channel.patterns`, `pattern`, `102 unknown channel`, rules | docs `pro/channel_patterns.md`; run: `/users/43` ok with CEL, `/users/44` 103, `/nope/1` 102 |
-| Same-shape patterns fatal at start (not in checkconfig) | run: log `/users/:id conflicts with already registered pattern /users/:u` |
+| Same-shape patterns fail `checkconfig` and start (v6.10.5) | run: v6.10.4 start log `/users/:id conflicts with already registered pattern /users/:u`; v6.10.5 `checkconfig` exit 1 with the same message |
 | CEL options, variables, evaluated last, not with proxies | docs `pro/cel_expressions.md`; run: `admin:x` with `'admin' in meta.roles` ok, `tiers:x` with labels guard ok |
 | Bad CEL fails checkconfig | run: `subscribe_cel: "user =="` → exit 1 |
 | `meta_from_claim`, `labels`, `labels_from_claim`, connect proxy `labels`, connection tokens only | docs `pro/client_authentication.md`; run: `client.subscription_token.meta_from_claim` → fatal `…not supported: subscription tokens do not have meta`; labels claim visible in `connections` |
@@ -30,3 +32,7 @@ through the PRO binary's `checkconfig` (all exit 0).
 | Reconnect with revoked token → `3005 connection expired` | run |
 | `channel` arg behaviour | docs `pro/access_revoke.md` InvalidateUserTokensRequest |
 | Persistence `storage_type` redis/database, one shard, no `reuse_from_engine` | docs `pro/access_revoke.md` "Persistence configuration"; run: start logs `user block enabled` `storage_type: memory` by default |
+| v6.10.5: OSS base `client_command.total` + `action`; OSS config works unchanged | docs `pro/rate_limiting.md` intro at 7aadd0e6c; OSS `configdoc -m -s client` |
+| v6.10.5: `action` reject/disconnect, 111/3013, precedence (`client.rate_limit.action`, per-limit, overrides use the top-level action), per-user layers disconnect only the sender, dry run never disconnects, `client_error` no action | docs `pro/rate_limiting.md` "Reject or disconnect"; PRO `configdoc -m -s client` (`…action` on every limit of `client_command`, `user_command`, `redis_user_command`) |
+| v6.10.5: metric label `action` | docs `pro/rate_limiting.md` "Metrics"; PRO v6.10.5 release notes |
+| v6.10.5: same-shape pattern conflict fails `checkconfig` | run: PRO v6.10.5 `checkconfig` exit 1 `error validating channel patterns: /users/:name conflicts with already registered pattern /users/:id` |

@@ -2,6 +2,8 @@
 
 Centrifugo `centrifugo@v6.10.4` (worktree, binary run on port 19000, 2026-12-01). centrifuge lib `v0.40.2-0.20261130164511-7cc792c292fb`. centrifuge-js `5.8.0`. Docs at 95891eb1b. "run" = curl / Node WebSocket against the binary.
 
+Re-verified for `centrifugo@v6.10.5` (2026-12-09): `git diff v6.10.4 v6.10.5` changes only `client.rate_limit` (new), `client.allowed_origins` enforcement on HTTP-based transports, the JWKS trailing-slash fix and configdoc doc tags; the centrifuge lib pin is unchanged. Docs at `7aadd0e6c`. Rows marked v6.10.5 were added then; the rest hold unchanged.
+
 | Fact | Source |
 |---|---|
 | Transport sections, enable flags, handler_prefix defaults | internal/configtypes/types.go `WebSocket`, `SSE`, `HTTPStream`, `WebTransport`, `UniWebSocket`, `UniSSE`, `UniHTTPStream`, `UniGRPC`, `Emulation` |
@@ -29,3 +31,8 @@ Centrifugo `centrifugo@v6.10.4` (worktree, binary run on port 19000, 2026-12-01)
 | Fact | Source |
 |---|---|
 | Rust and C# fallback is HTTP-streaming only | centrifuge-rust v0.1.3 config.rs L33; centrifuge-csharp v0.1.1 Transports/ |
+| v6.10.5: 403 for disallowed Origin (incl. `null`) on all connection endpoints incl. HTTP-based ones and `/emulation` | centrifugo@v6.10.5 internal/middleware/cors.go `Middleware`; internal/app/mux.go `NewCORS(checkOrigin, …)` for emulation and conn chains |
+| v6.10.5: `Sec-Fetch-Site: same-origin` always allowed | centrifugo@v6.10.5 internal/app/origin.go `getCheckOrigin` |
+| v6.10.5: cross-site navigate/no-cors requests → 403 unless `["*"]` | centrifugo@v6.10.5 internal/middleware/cors.go `isCrossSiteResourceRequest`; mux.go `!allowsAnyOrigin(cfg)` |
+| v6.10.5: `*` warn text | centrifugo@v6.10.5 internal/app/origin.go `warnAllowedOriginsOnce` |
+| Wildcard trusts every matching subdomain | docs `server/configuration.md` `client.allowed_origins` at 7aadd0e6c |

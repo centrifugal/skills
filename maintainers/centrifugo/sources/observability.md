@@ -2,6 +2,8 @@
 
 Centrifugo `centrifugo@v6.10.4` (worktree, binary run on port 19000, 2026-12-01). centrifuge lib `v0.40.2-0.20261130164511-7cc792c292fb`. Docs at 95891eb1b.
 
+Re-verified for `centrifugo@v6.10.5` (2026-12-09): `git diff v6.10.4 v6.10.5` changes only `client.rate_limit` (new), `client.allowed_origins` enforcement on HTTP-based transports, the JWKS trailing-slash fix and configdoc doc tags; the centrifuge lib pin is unchanged. Docs at `7aadd0e6c`. Rows marked v6.10.5 were added then; the rest hold unchanged.
+
 | Fact | Source |
 |---|---|
 | Internal vs external port for api/admin/prometheus/health/swagger/debug; `external` flags | internal/app/mux.go (`addrToHandlerFlags`) |
@@ -26,3 +28,4 @@ Centrifugo `centrifugo@v6.10.4` (worktree, binary run on port 19000, 2026-12-01)
 | OpenTelemetry options `enabled`, `api`, `consuming`, `google_cloud_adc_auth`; env vars; default http/protobuf | types.go `OpenTelemetry`; docs/server/observability.md "Traces" |
 | Graphite defaults | types.go `Graphite` |
 | debug/swagger/usage_stats options | types.go `Debug`, `Swagger`, `UsageStats` |
+| v6.10.5: `3013` in `centrifugo_client_num_server_disconnects` | docs `server/configuration.md` `client.rate_limit` ("Watch …{code=\"3013\"}") at 7aadd0e6c |

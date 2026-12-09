@@ -5,6 +5,7 @@ Contents
 - Environment variables
 - Minimal working config
 - Important options by section
+- Client command rate limit
 - Ports, endpoints, TLS
 - Startup validation
 - CLI commands
@@ -68,7 +69,8 @@ Defaults in the table are the v6.10 binary's defaults; empty means `""`/`false`/
 | `http_server.address` | | Bind address; empty = all interfaces. |
 | `http_server.internal_port` | | String. When set, API, admin, `/metrics`, `/health`, `/debug/pprof`, `/swagger` move to this port. |
 | `log.level` | `info` | `none`, `trace`, `debug`, `info`, `warn`, `error`. |
-| `client.allowed_origins` | `[]` | Origin patterns for browser connections. Empty: any request carrying `Origin` is rejected (HTTP 403, log `request Origin is not authorized due to empty allowed_origins`); requests without `Origin` pass. `"https://*.example.com"` wildcard; `["*"]` allows all and logs WARN. |
+| `client.allowed_origins` | `[]` | Origin patterns for browser connections, on every transport. Empty: any request carrying `Origin` is rejected (HTTP 403, log `request Origin is not authorized due to empty allowed_origins`) unless the browser marks it `Sec-Fetch-Site: same-origin`; requests without `Origin` pass. `"https://*.example.com"` wildcard; `["*"]` allows all and logs WARN. See transports.md. |
+| `client.rate_limit` | off | Per-connection command rate limit, below. |
 | `client.token.*` | | Connection/subscription JWT verification (keys, JWKS, `audience`, `issuer`). |
 | `client.subscription_token.enabled` | `false` | When true, subscription JWTs use only `client.subscription_token.*`. |
 | `client.proxy.connect.enabled` / `.endpoint` | | Connect proxy (has `enabled`). Same for `client.proxy.refresh`. |
@@ -100,6 +102,48 @@ Centrifugo sends anonymous usage statistics; turn them off with
 Other options (limits, queue sizes, separators, timeouts, TLS details): `centrifugo configdoc -m -s <section>` (`client`, `channel`, `http_server`, `http_api`, `engine`, ...).
 
 PRO: additional sections and options — see `pro-overview.md`.
+
+## Client command rate limit
+
+Since v6.10.5. Off by default. Limits how many commands one connection may
+send; every command counts except `connect`.
+
+```json
+{
+  "client": {
+    "rate_limit": {
+      "action": "disconnect",
+      "client_command": {
+        "enabled": true,
+        "total": {
+          "enabled": true,
+          "buckets": [{"interval": "1s", "rate": 100}, {"interval": "1m", "rate": 1200}]
+        }
+      }
+    }
+  }
+}
+```
+
+- Both `client_command.enabled` and `client_command.total.enabled` must be
+  true. A command must pass every bucket; `interval` is `1s`–`1h`, `rate` > 0.
+- `action`: `reject` (default) answers the command with error `111 too many
+  requests` (temporary; SDKs retry subscribe with backoff). `disconnect`
+  closes the connection with `3013 too many requests`; SDKs reconnect.
+  `client_command.total.action` overrides `client.rate_limit.action`.
+- For flood protection use `disconnect`: a rejected command still costs
+  reading and answering it. Combine a short bucket (above a client's burst
+  right after connecting: its subscribes) and a long one (sustained rate);
+  start at 5–10× normal traffic. A short bucket below the connect burst with
+  `disconnect` makes clients reconnect in a loop.
+- Also limit new connections: per IP in front of Centrifugo, plus
+  `client.connection_rate_limit` and `client.user_connection_limit`.
+- `unsubscribe` and `untrack` are never rejected; with `disconnect` they
+  disconnect like other commands.
+- Watch `centrifugo_client_num_server_disconnects{code="3013"}`.
+
+PRO: limits per command, namespace, RPC method and user, dry run — see
+`pro-access-control.md`. The OSS config works there unchanged.
 
 ## Ports, endpoints, TLS
 
@@ -180,7 +224,8 @@ Env vars follow the new paths: `CENTRIFUGO_TOKEN_HMAC_SECRET_KEY` → `CENTRIFUG
 
 - Wrong: `{"token_hmac_secret_key": "..."}` (v5) → Right: `{"client": {"token": {"hmac_secret_key": "..."}}}`. The v5 key only logs WARN and every token then fails.
 - Wrong: assuming a clean start means a correct config → Right: run `centrifugo checkconfig --strict -c config.json` and read WARN lines on start.
-- Wrong: `client.allowed_origins` left empty for a browser app → Right: list the page origin(s); empty rejects browser connections with HTTP 403.
+- Wrong: `client.allowed_origins` left empty for a browser app → Right: list the page origin(s); empty rejects cross-origin browser connections with HTTP 403 on every transport (SSE and HTTP-streaming too since v6.10.5).
+- Wrong: `client.rate_limit.client_command.total.enabled` alone → Right: `client_command.enabled` too; otherwise no limit applies.
 - Wrong: `"history_ttl": 300` or `"300ms"` → Right: `"300s"` (string with unit, whole seconds).
 - Wrong: namespace without `history_ttl` when `history_size` set → Right: set both or neither.
 - Wrong: `"rsa_public_key": "/etc/keys/pub.pem"` → Right: the PEM text itself (TLS `*_pem` fields accept paths, token keys do not).

@@ -4,6 +4,8 @@ Docs at `centrifugal.dev` main `95891eb1b` (`pro/push_notifications.md`);
 PRO v6.10.4 binary as in `pro-overview.md` sources. Runtime: PRO with
 `webpush` provider, `dry_run`, Redis queue, no `database`.
 
+Re-verified for PRO v6.10.5 (2026-12-09) against the v6.10.5 release notes, the PRO binary's `configdoc -m` / `checkconfig` and docs at `7aadd0e6c`. Rows marked v6.10.5 were added then; the rest hold unchanged.
+
 | Fact | Source |
 |---|---|
 | Providers `fcm hms apns webpush`, PostgreSQL storage, Redis/PostgreSQL queue | docs "Configuration", "Configuration reference"; `configdoc` `push_notifications.*` |

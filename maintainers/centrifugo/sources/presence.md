@@ -2,6 +2,8 @@
 
 Centrifugo `centrifugo@v6.10.4` (worktree, binary run on port 19000, 2026-12-01). centrifuge lib `v0.40.2-0.20261130164511-7cc792c292fb`. centrifuge-js `5.8.0`. Docs at 95891eb1b. "run" = observed with raw JSON protocol and HTTP API.
 
+Re-verified for `centrifugo@v6.10.5` (2026-12-09): `git diff v6.10.4 v6.10.5` changes only `client.rate_limit` (new), `client.allowed_origins` enforcement on HTTP-based transports, the JWKS trailing-slash fix and configdoc doc tags; the centrifuge lib pin is unchanged. Docs at `7aadd0e6c`. Rows marked v6.10.5 were added then; the rest hold unchanged.
+
 | Fact | Source |
 |---|---|
 | Options `presence`, `join_leave`, `force_push_join_leave`, `allow_presence_for_*` | internal/configtypes/namespace.go |

@@ -47,7 +47,7 @@ The server logs each at info level as `client command error` with `code`.
 | 108 | `not available` | no | Feature off: presence without `presence: true`, history without `history_size`/`history_ttl`, `shared_poll_publish` without `publish_enabled`, RPC without an RPC proxy enabled (no `rpc.proxy`, or the method's namespace lacks `proxy_enabled`). |
 | 109 | `token expired` | no | Connection or subscription JWT `exp` passed. Provide `getToken`; SDK refreshes. |
 | 110 | `expired` | no | Connection/subscription expired and was not refreshed in time. |
-| 111 | `too many requests` | yes | Rate limit hit. Back off. |
+| 111 | `too many requests` | yes | Rate limit hit (`client.rate_limit` with `action: reject`). Back off. |
 | 112 | `unrecoverable position` | no | History/stream position is gone (epoch changed or out of window): reload state. |
 | 113 | `concurrent pagination` | yes | Map subscription paging overlapped. SDK retries. |
 
@@ -78,7 +78,7 @@ Sent in an unsubscribe push (bidirectional) or `unsubscribe` push (unidirectiona
 | 3010 | `insufficient state` | Message loss detected on a server-side subscription; client recovers after reconnect. |
 | 3011 | `force reconnect` | Server API `disconnect` asked for reconnect. |
 | 3012 | `no pong` | No pong within `client.pong_timeout` (8s). Network or a blocked client event loop. |
-| 3013 | `too many requests` | Client rate limit. |
+| 3013 | `too many requests` | Command rate limit with `action: disconnect` (`client.rate_limit`). SDKs reconnect; raise the short bucket if it hits right after connect. |
 | 3014 | `state invalidated` | SDK clears the connection token (calls `getToken`) and cached map state, then reconnects. |
 
 ## Disconnect codes: terminal

@@ -74,8 +74,8 @@ Route channels like HTTP paths; needs `channel.patterns: true`.
 - `/users/mario` uses namespace `users`. A channel starting with `/` that
   matches no pattern → `102 unknown channel`.
 - `:name` matches one segment. Static segments win over variables;
-  same-shape patterns (`/users/:name`, `/users/:id`) stop the server at
-  start.
+  same-shape patterns (`/users/:name`, `/users/:id`) conflict: `checkconfig`
+  and the start fail with `… conflicts with already registered pattern …`.
 
 OSS alternative: `namespace:rest` channels, user-limited channels (`#`),
 `channel_regex`.
@@ -148,7 +148,8 @@ filter is not access control).
 
 ## Rate limits
 
-`client.rate_limit` layers: `client_command` (per connection),
+Extends the OSS `client.rate_limit` (`client_command.total`, `action`;
+config.md); OSS config works unchanged. Layers: `client_command` (per connection),
 `user_command` (per user, per node), `redis_user_command` (per user,
 cluster-wide), `client_error` (disconnect on repeated errors).
 
@@ -165,14 +166,24 @@ cluster-wide), `client_error` (disconnect on repeated errors).
   `default` (each command without its own), `total` (combined cap);
   `namespace_overrides` and RPC `method_overrides` refine them.
 - `dry_run` only counts hits in
-  `centrifugo_rate_limit_client_over_limit_count{dry_run="true"}`.
-- Over limit → `111 too many requests` (temporary). SDKs retry subscribe and
-  refreshes; your code handles publish, RPC, history, presence.
+  `centrifugo_rate_limit_client_over_limit_count{dry_run="true"}` (labels
+  `layer`, `command`, `namespace`, `action`, `dry_run`); it never disconnects.
+- `action` (`client_command`, `user_command`, `redis_user_command`):
+  `reject` (default) → `111 too many requests` (temporary; SDKs retry
+  subscribe and refreshes, your code handles publish, RPC, history,
+  presence). `disconnect` → close with `3013`, SDKs reconnect.
+  `client.rate_limit.action` is the default; `total`, `default`, a command,
+  a namespace override or an RPC method override may set its own. An
+  override without `action` uses `client.rate_limit.action`, not its base
+  command's. Per-user layers disconnect only the sending connection.
+- Reject suits quotas the app shows to the user; disconnect suits
+  protection (a rejected command still costs reading and answering it).
 - `client_error` exceeded → disconnect `3509 too many errors`, no reconnect.
 - Other options: `centrifugo configdoc -m -s client` (PRO binary).
 
-OSS alternative: limits in a proxy in front of Centrifugo; publish/RPC
-proxies can refuse.
+OSS alternative: `client.rate_limit.client_command.total` (one per-connection
+limit on all commands); per-command or per-user limits in publish/RPC
+proxies.
 
 ## Traps
 
@@ -191,3 +202,6 @@ proxies can refuse.
 - Wrong: refresh proxy returning `caps` only on connect. Right: every time.
 - Wrong: enforcing new rate limits at once. Right: `dry_run` first, over a
   full daily cycle.
+- Wrong: an RPC `method_overrides` entry without `action` inheriting
+  `client_command.rpc.action: disconnect`. Right: it uses
+  `client.rate_limit.action`; set `action` on the override.
