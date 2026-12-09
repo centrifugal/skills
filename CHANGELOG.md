@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v1.1.1 (2026-12-09)
 
 - Disconnect reason limit is 32 bytes, as in the docs and server SDKs (was 123): codes.md, proxies.md,
   server-sdk-common.md.
