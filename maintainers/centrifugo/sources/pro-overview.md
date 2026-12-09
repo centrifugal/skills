@@ -30,5 +30,5 @@ Re-verified for PRO v6.10.5 (2026-12-09) against the v6.10.5 release notes, the 
 | OSS `install.sh` | docs `getting-started/installation.md` |
 | Feature list and OSS alternatives | docs `pro/overview.md`, each PRO page's intro |
 | Some errors only at start (Redis reachability, token key parsing) | run PRO v6.10.5: `rsa_public_key: "not-a-pem"` → `checkconfig` exit 0, start fatal `error parsing RSA public key: key must be PEM encoded`; pattern conflicts and partition counts now fail `checkconfig` (exit 1) |
-| Skipped: dictionary compression (`draft: true`), ephemeral client publications (`pro/draft_client_publications.md`, not in sidebar, no `schemas` option in `configdoc`), shared poll relay (marked in progress) | docs; `src/sidebars.js`; `configdoc -m` |
+| Skipped: dictionary compression (`draft: true`), shared poll relay (marked in progress) | docs; `src/sidebars.js`; `configdoc -m` |
 | v6.10.5: OSS has a per-connection command limit; PRO row reworded to per-command/per-user | docs `server/configuration.md` `client.rate_limit`, `pro/rate_limiting.md` intro |

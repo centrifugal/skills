@@ -20,4 +20,4 @@ Re-verified for PRO v6.10.5 (2026-12-09) against the v6.10.5 release notes, the 
 | `info` `process: {cpu, rss}` | docs `pro/process_stats.md`; run: `{'cpu': 0.2, 'rss': 97484800}` |
 | License metric alert | docs `pro/observability_enhancements.md` "License" |
 | Sentry options | docs `pro/observability_enhancements.md` "Sentry integration" |
-| v6.10.5: default start fails without ClickHouse or on schema check; `skip_ping_on_start` starts anyway, background schema setup with retries, error log per attempt, events dropped meanwhile | PRO v6.10.5 `configdoc -m -s clickhouse_analytics`; PRO v6.10.5 release notes (docs `pro/analytics.md` stale, see doc-mismatches.md) |
+| v6.10.5: default start fails without ClickHouse or on schema check; `skip_ping_on_start` starts anyway, background schema setup with retries, error log per attempt, events dropped meanwhile | PRO v6.10.5 `configdoc -m -s clickhouse_analytics`; PRO v6.10.5 release notes; docs `pro/analytics.md` |

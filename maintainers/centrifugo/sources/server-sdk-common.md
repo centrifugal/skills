@@ -51,5 +51,5 @@ Re-verified for `centrifugo@v6.10.5` (2026-12-09): `git diff v6.10.4 v6.10.5` ch
 | Stream position: property in JS (`position`), C# (`Position`), Ruby (`position`, endless def); method in Go `Position()`, Python/PHP/Rust `position()` | jscent 1.0.0 client.ts L511 (`const { position } = …`); csharpcent v0.3.0 Pages.cs L15; rubycent v5.0.0 pages.rb L8; gocent v4.0.0 pages.go L10; pycent v6.0.0 _api.py L322; phpcent v7.0.0 generated/PublishResult.php L31; rustcent v0.2.1 pages.rs L30 |
 | Error message field: Go `Message`, Python `message`, Rust `ApiError.message`, JS/PHP `serverMessage`, Ruby `server_message`, C# `ApiMessage` | gocent errors.go L30; pycent _errors.py; rustcent error.rs L115; jscent errors.ts L41; phpcent ApiException.php L49; rubycent errors.rb L31; csharpcent Exceptions.cs L56 |
 | Proxy fn argument order: (http, req) Go/Python/Rust; (req, http) JS/PHP/Ruby/C# | server-<lang>.md proxy sections (verified earlier) |
-| Disconnect reason ≤ 123 bytes (SDK docs say 32; not enforced by SDKs) | see codes.md sources; SDK READMEs/doc comments say 32 |
+| Disconnect reason ≤ 32 bytes (documented limit, kept on purpose; see DECISIONS.md D9; not enforced by SDKs) | see codes.md sources; SDK READMEs/doc comments say 32 |
 | `checksubtoken` CLI | centrifugo v6.10.4 internal/cli/checksubtoken.go |

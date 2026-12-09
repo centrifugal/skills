@@ -104,8 +104,7 @@ code `3` (`messageSizeLimit`).
 
 - Errors returned by your proxies: use `400`–`1999` (0–399 reserved).
 - Disconnects from proxies or server API: `4000`–`4499` (client reconnects),
-  `4500`–`4999` (terminal). Reason: short ASCII, at most 123 bytes (WebSocket
-  close frame limit; a longer reason loses the close code on WebSocket).
+  `4500`–`4999` (terminal). Reason: short ASCII, at most 32 bytes.
 - Unsubscribe codes: `2000`–`2999`; `≥ 2500` resubscribes.
 
 ## centrifuge-js local codes

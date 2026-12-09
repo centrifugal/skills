@@ -29,7 +29,8 @@ knows, history, and comparisons.
    - install package names.
 
    Docs can be stale: when docs and code disagree, code at the tag wins, and
-   the mismatch goes to `maintainers/<skill>/doc-mismatches.md`. Record each
+   the mismatch goes to `maintainers/<skill>/doc-mismatches.md` (only where the
+   docs are wrong, not where they leave out details). Record each
    fact's source (repo, tag, path, symbol) in
    `maintainers/<skill>/sources/<reference-file>.md`, never in the skill file
    itself.

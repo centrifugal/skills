@@ -163,7 +163,7 @@ returns a result, a `ProxyError`, or a `Disconnect`.
 
 - `ProxyError` codes are in [400, 1999]; `Disconnect` codes in [4000,
   4999], where [4500, 4999] tells the client not to reconnect. A disconnect
-  reason is short ASCII, at most 123 bytes (WebSocket close frame limit).
+  reason is short ASCII, at most 32 bytes.
 - The function's arguments differ in order: (HTTP request, proxy request) in
   Go, Python, Rust; (proxy request, HTTP request) in JS, PHP, Ruby, C#.
 - Any other exception answers HTTP 500, and Centrifugo returns a temporary

@@ -111,7 +111,7 @@ PRO: cache empty and channel state proxies, `labels` in requests — see `pro-us
 Response object: exactly one of `result`, `error`, `disconnect`. Always answer HTTP 200 with JSON.
 
 - `{"error": {"code": 403, "message": "permission denied"}}` — codes 400–1999 are for applications. The client receives the code and message. `"temporary": true` makes SDKs retry a subscribe. Applies to connect, subscribe, publish, rpc.
-- `{"disconnect": {"code": 4501, "reason": "unauthorized"}}` — codes 4000–4499: client reconnects; 4500–4999: terminal, no reconnect. Reason: short ASCII, at most 123 bytes (WebSocket close frame limit; a longer reason loses the close code on WebSocket). Applies to connect, subscribe, publish, rpc.
+- `{"disconnect": {"code": 4501, "reason": "unauthorized"}}` — codes 4000–4499: client reconnects; 4500–4999: terminal, no reconnect. Reason: short ASCII, at most 32 bytes. Applies to connect, subscribe, publish, rpc.
 - Refresh / sub_refresh: errors and disconnects are not delivered; return `{"result": {"expired": true}}` to end the connection/subscription.
 - An empty object `{}` or `{"result": {}}` **allows** subscribe, publish (data unchanged) and rpc. For connect, `{}` means no credentials (`3501 bad request` unless anonymous mode); `{"result": {}}` means an anonymous user `""`.
 - Transport failure, timeout or non-200 status → bidirectional client gets `100 internal server error` (temporary; SDKs retry subscribe/connect); unidirectional connect gets disconnect `3004`. Refresh failures are retried later. Use `http.status_to_code_transforms` and `client.connect_code_to_unidirectional_disconnect` to map them.

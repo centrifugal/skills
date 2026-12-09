@@ -36,5 +36,5 @@ Re-verified for `centrifugo@v6.10.5` (2026-12-09): `git diff v6.10.4 v6.10.5` ch
 
 | Fact | Source |
 |---|---|
-| Disconnect reason ≤ 123 bytes (see codes.md sources) | centrifuge module v0.40.2-0.20261130164511-7cc792c292fb (pinned by centrifugo v6.10.4) internal/websocket/conn.go L33, L435; handler_websocket.go L747 |
+| Disconnect reason ≤ 32 bytes (documented limit, kept on purpose; see DECISIONS.md D9 and codes.md sources) | centrifuge module v0.40.2-0.20261130164511-7cc792c292fb (pinned by centrifugo v6.10.4) internal/websocket/conn.go L33, L435; handler_websocket.go L747 |
 | PRO pointers: cache empty / channel state / labels → pro-user-management.md | see pro-user-management.md sources |

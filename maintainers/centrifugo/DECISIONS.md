@@ -60,11 +60,16 @@ PostgreSQL broker, subscribe streams.
   mentioned.
 
 **D9. Code wins over docs.** Where the docs disagree with the code at the tag, the skill follows the code, and
-the mismatch is logged in `maintainers/centrifugo/doc-mismatches.md` (about 35 items). For example:
+the mismatch is logged in `maintainers/centrifugo/doc-mismatches.md`. Only errors are logged: a doc that is
+correct but leaves out details (an undocumented flag, header or claim) is not a mismatch. Examples found so far:
 - the llms.txt link to the AI page 404s (`ai-apps` vs `ai_apps`);
 - the RPC proxy config path in the docs;
 - the docs' `access_revoke.md` names a `user_connections` method that does not exist;
 - docs examples that fail TypeScript type checks.
+
+Exception: the disconnect reason limit. The docs and server SDKs say at most 32 bytes; the WebSocket
+close frame allows 123. 32 is the limit the project chose to encourage, so the skill says 32 and this is not
+logged as a mismatch.
 
 **D10. Sources are kept outside the skill** (`maintainers/centrifugo/sources/*.md`, one per reference): repo, tag,
 path and symbol per fact. Agents never load them; maintainers use them to re-verify after releases.

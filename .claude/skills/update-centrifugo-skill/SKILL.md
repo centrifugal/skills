@@ -39,5 +39,5 @@ Progress checklist (copy it):
 - [ ] bump maintainers/centrifugo/versions.json, run tools/sync_versions.py (SKILL.md + README tables)
 - [ ] lint, check_config_refs, check_coverage, test_probe, check_examples green
 - [ ] evals for affected scenarios; no regression; evals/centrifugo/RESULTS.md updated
-- [ ] doc mismatches logged in maintainers/centrifugo/doc-mismatches.md
+- [ ] doc mismatches (docs wrong, not merely incomplete) logged in maintainers/centrifugo/doc-mismatches.md
 ```

@@ -80,7 +80,7 @@ be asked for it directly. Remove what was removed upstream: stale content does m
 
    The skill arm must not regress against the previous `evals/centrifugo/RESULTS.md`. Investigate every failure: it is a
    skill gap, an SDK change or a harness problem. Update `evals/centrifugo/RESULTS.md`.
-4. Log docs-vs-code mismatches you found in `maintainers/centrifugo/doc-mismatches.md`, and fix them on centrifugal.dev.
+4. Log docs-vs-code mismatches you found in `maintainers/centrifugo/doc-mismatches.md`, and fix them on centrifugal.dev. Log only what the docs get wrong; a correct doc that leaves out details is fine.
 
 ## When a new feature appears
 

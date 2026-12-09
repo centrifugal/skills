@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Disconnect reason limit is 32 bytes, as in the docs and server SDKs (was 123): codes.md, proxies.md,
+  server-sdk-common.md.
+
 ## v1.1.0 (2026-12-09)
 
 - `centrifugo` skill re-verified against Centrifugo (OSS and PRO) v6.10.5.

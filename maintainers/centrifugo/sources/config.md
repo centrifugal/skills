@@ -33,7 +33,7 @@ Re-verified for `centrifugo@v6.10.5` (2026-12-09): `git diff v6.10.4 v6.10.5` ch
 | SIGHUP scope; http_api.key not reloaded; new-proxy reload rejected with message | docs/server/configuration.md "Signal handling"; internal/app/lifecycle.go `reload`, `reloadConfig`, app/proxy.go `checkProxiesBuilt`; run (old key works after HUP, namespace added, error text) |
 | `--watch-config-file` | `centrifugo --help`; docs/server/configuration.md "Restart on config file change"; misc/release/notes.md |
 | shutdown timeout log/exit | docs/server/configuration.md "Signal handling" |
-| v5→v6 renames | centrifugal.dev src/components/converterv6.jsx mapping (corrected against configdoc where the converter is wrong, see doc-mismatches.md) |
+| v5→v6 renames | centrifugal.dev src/components/converterv6.jsx mapping (checked against configdoc) |
 | v6.10.5: `client.rate_limit` shape (`action`, `client_command.enabled`, `client_command.total.{enabled,action,buckets[].{interval,rate}}`), default `reject` | centrifugo@v6.10.5 internal/configtypes/ratelimit.go `RateLimit`, `BucketContainer`; `configdoc -m -s client` |
 | v6.10.5: limit applies only with both `enabled`; all commands except `connect` count; `unsubscribe`/untrack never rejected, disconnect with `disconnect`; reject → `ErrorTooManyRequests` (111), disconnect → `DisconnectTooManyRequests` (3013) | centrifugo@v6.10.5 internal/clientratelimit/limiter.go `New`, `OnCommandRead`, `neverRejected` |
 | v6.10.5: bucket validation 1s–1h, rate > 0; `total.enabled` without buckets fails | centrifugo@v6.10.5 internal/config/validate_ratelimit.go `validateBucketContainer`, `validateRateLimit` |
